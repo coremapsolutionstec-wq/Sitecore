@@ -429,10 +429,14 @@ footer .band{padding-block:28px}
       if (r.ok && String(d.success) === 'true') {
         f.reset();
         show('Obrigado, ' + nome.split(' ')[0] + '! Recebemos sua mensagem e vamos responder em breve.');
+      } else if (/activat/i.test(d.message || '')) {
+        show('Formulário aguardando ativação: abra o e-mail do FormSubmit em coremapsolutions.tec@gmail.com (confira também o spam), clique em "Activate Form" e envie de novo.', true);
+        return;
       } else {
         throw new Error(d.message || 'erro');
       }
     } catch (err) {
+      console.error('FormSubmit:', err);
       show('Não foi possível enviar agora. Fale com a gente pelo WhatsApp (11) 94158-7351 ou pelo e-mail coremapsolutions.tec@gmail.com.', true);
     } finally {
       btn.disabled = false; btn.textContent = 'Enviar mensagem';
